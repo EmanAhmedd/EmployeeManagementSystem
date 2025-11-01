@@ -1,0 +1,44 @@
+﻿@model ThreeTier.DAL.Entities.Employee
+@{
+    ViewData["Title"] = "Add Employee";
+}
+<style>
+    body, label, h2, .form-label, .form-control, p, span {
+        color: white !important;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2>Add New Employee</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-action="AddEmployee" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" style="color:black !important;" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" class="form-control" style="color:black !important;" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Salary" class="form-label"></label>
+            <input asp-for="Salary" class="form-control" style="color:black !important;" />
+            <span asp-validation-for="Salary" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-light border-info fw-semibold px-4 py-2" style="color:#009688;">Add Employee</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

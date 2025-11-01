@@ -1,0 +1,43 @@
+﻿@using ThreeTier.BLL.ModelVM
+@using ThreeTier.BLL.ModelVM.ResponseResult
+@model EmployeeVM
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="container my-4">
+    <h2 class="text-center fw-bold mb-4" style="color:#009688;">Edit Employee</h2>
+
+    <div class="card shadow-sm border-0 rounded-3 p-4 mx-auto" style="max-width:500px;">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="fw-semibold" style="color:#009688;"></label>
+                <input asp-for="Name" class="form-control border-info" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group  mb-3">
+                <label asp-for="Salary" class="fw-semibold" style="color:#009688;"></label>
+                <input asp-for="Salary" class="form-control border-info" />
+                <span asp-validation-for="Salary" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Age" class="fw-semibold" style="color:#009688;"></label>
+                <input asp-for="Age" class="form-control border-info" />
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+            <div class="d-flex justify-content-center gap-2">
+                <button type="submit" class="btn btn-light border-info fw-semibold" style="color:#009688;">Save</button>
+                <a asp-action="GetActiveEmlpoyee" class="btn btn-light border-info fw-semibold" style="color:#009688;">Cancel</a>
+            </div>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="text-danger text-center mt-3">@ViewBag.Error</div>
+        }
+    </div>
+</div>

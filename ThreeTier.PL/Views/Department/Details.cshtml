@@ -1,0 +1,33 @@
+﻿@using ThreeTier.BLL.ModelVM
+@using ThreeTier.BLL.ModelVM.ResponseResult
+
+@model Response<DepartmentVM>
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+
+<div class="container my-4">
+    <h2 class="text-center fw-bold mb-4" style="color:white;">Department Details</h2>
+
+    @if (Model.HasErrorOrNot)
+    {
+        <p class="text-danger text-center">@Model.errorMessage</p>
+    }
+    else if (Model.result == null)
+    {
+        <p class="text-warning text-center">Department not found.</p>
+    }
+    else
+    {
+        var emp = Model.result;
+        <div class="card shadow-sm border-0 rounded-3 mx-auto" style="max-width:350px;">
+            <div class="card-body text-center" style="background-color:white; color:#009688;">
+                <p class="mb-2"><strong>Name:</strong> @emp.Name</p>
+                <p class="mb-2"><strong>Area:</strong> @emp.Area</p>
+                <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-light border-info fw-semibold mt-3" style="color:#009688;">Edit</a>
+                <a asp-action="GetActiveEmlpoyee" class="btn btn-light border-info fw-semibold mt-3" style="color:#009688;">Back</a>
+            </div>
+        </div>
+    }
+</div>
